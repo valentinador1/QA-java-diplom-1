@@ -5,5 +5,7 @@
 .build/
 .build/*
 
-/target/*
-!/target/site/
+target/
+!target/site/
+!target/site/*
+!target/site/**
