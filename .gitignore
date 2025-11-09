@@ -1,0 +1,11 @@
+.idea
+.idea/
+.idea/*
+.build
+.build/
+.build/*
+
+target/
+!target/site/
+!target/site/*
+!target/site/**
