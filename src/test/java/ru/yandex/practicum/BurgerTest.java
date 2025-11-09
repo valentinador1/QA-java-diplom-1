@@ -7,8 +7,7 @@ import praktikum.Burger;
 import praktikum.Ingredient;
 import praktikum.IngredientType;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 public class BurgerTest {
@@ -24,7 +23,7 @@ public class BurgerTest {
     }
 
     @Test
-    public void addIngredientAddsIngredientToList1() {
+    public void addIngredientAddsIngredientToListSize() {
         Ingredient ingredientMock = Mockito.mock(Ingredient.class);
         Burger burger = new Burger();
 
@@ -34,7 +33,7 @@ public class BurgerTest {
     }
 
     @Test
-    public void addIngredientAddsIngredientToList2() {
+    public void addIngredientAddsIngredientToListIndex() {
         Ingredient ingredientMock = Mockito.mock(Ingredient.class);
         Burger burger = new Burger();
 
@@ -56,32 +55,32 @@ public class BurgerTest {
 
     @Test
     public void moveIngredientMovesIngredientToNewIndex() {
-        Ingredient ingredient1 = Mockito.mock(Ingredient.class);
-        Ingredient ingredient2 = Mockito.mock(Ingredient.class);
+        Ingredient firstIngredient = Mockito.mock(Ingredient.class);
+        Ingredient secondIngredient = Mockito.mock(Ingredient.class);
         Burger burger = new Burger();
 
-        burger.addIngredient(ingredient1);
-        burger.addIngredient(ingredient2);
+        burger.addIngredient(firstIngredient);
+        burger.addIngredient(secondIngredient);
 
         burger.moveIngredient(0, 1);
 
-        assertEquals(ingredient1, burger.ingredients.get(1));
+        assertEquals(firstIngredient, burger.ingredients.get(1));
     }
 
     @Test
     public void getPriceReturnsCorrectPrice() {
         Bun bunMock = Mockito.mock(Bun.class);
-        Ingredient ingredientMock1 = Mockito.mock(Ingredient.class);
-        Ingredient ingredientMock2 = Mockito.mock(Ingredient.class);
+        Ingredient firstIngredientMock = Mockito.mock(Ingredient.class);
+        Ingredient secondIngredientMock = Mockito.mock(Ingredient.class);
 
         when(bunMock.getPrice()).thenReturn(100f);
-        when(ingredientMock1.getPrice()).thenReturn(50f);
-        when(ingredientMock2.getPrice()).thenReturn(30f);
+        when(firstIngredientMock.getPrice()).thenReturn(50f);
+        when(secondIngredientMock.getPrice()).thenReturn(30f);
 
         Burger burger = new Burger();
         burger.setBuns(bunMock);
-        burger.addIngredient(ingredientMock1);
-        burger.addIngredient(ingredientMock2);
+        burger.addIngredient(firstIngredientMock);
+        burger.addIngredient(secondIngredientMock);
 
         float expected = 100 * 2 + 50 + 30;
 
@@ -89,7 +88,7 @@ public class BurgerTest {
     }
 
     @Test
-    public void getPriceCallsBunAndIngredientGetPriceMethods1() {
+    public void getPriceCallsBunAndIngredientGetPriceMethodsBun() {
         Bun bunMock = Mockito.mock(Bun.class);
         Ingredient ingredientMock = Mockito.mock(Ingredient.class);
 
@@ -107,7 +106,7 @@ public class BurgerTest {
     }
 
     @Test
-    public void getPriceCallsBunAndIngredientGetPriceMethods2() {
+    public void getPriceCallsBunAndIngredientGetPriceMethodsIngredient() {
         Bun bunMock = Mockito.mock(Bun.class);
         Ingredient ingredientMock = Mockito.mock(Ingredient.class);
 
@@ -123,65 +122,39 @@ public class BurgerTest {
         verify(ingredientMock, times(1)).getPrice();
     }
 
+
     @Test
     public void getReceiptReturnsCorrectFormat() {
+
         Bun bunMock = Mockito.mock(Bun.class);
         Ingredient ingredientMock = Mockito.mock(Ingredient.class);
 
         when(bunMock.getName()).thenReturn("white bun");
         when(bunMock.getPrice()).thenReturn(100f);
+
         when(ingredientMock.getType()).thenReturn(IngredientType.SAUCE);
         when(ingredientMock.getName()).thenReturn("chili sauce");
         when(ingredientMock.getPrice()).thenReturn(50f);
+
 
         Burger burger = new Burger();
         burger.setBuns(bunMock);
         burger.addIngredient(ingredientMock);
 
-        String receipt = burger.getReceipt();
 
-        assertTrue(receipt.contains("(==== white bun ====)"));
-    }
+        String actual = burger.getReceipt();
 
-    @Test
-    public void getReceiptReturnsCorrectFormat1() {
-        Bun bunMock = Mockito.mock(Bun.class);
-        Ingredient ingredientMock = Mockito.mock(Ingredient.class);
+        String expected = String.format("(==== white bun ====)%n= sauce chili sauce =%n(==== white bun ====)%n%nPrice: %f%n",250f);
 
-        when(bunMock.getName()).thenReturn("white bun");
-        when(bunMock.getPrice()).thenReturn(100f);
-        when(ingredientMock.getType()).thenReturn(IngredientType.SAUCE);
-        when(ingredientMock.getName()).thenReturn("chili sauce");
-        when(ingredientMock.getPrice()).thenReturn(50f);
-
-        Burger burger = new Burger();
-        burger.setBuns(bunMock);
-        burger.addIngredient(ingredientMock);
-
-        String receipt = burger.getReceipt();
-
-        assertTrue(receipt.contains("= sauce chili sauce ="));
-
-    }
-
-    @Test
-    public void getReceiptReturnsCorrectFormat2() {
-        Bun bunMock = Mockito.mock(Bun.class);
-        Ingredient ingredientMock = Mockito.mock(Ingredient.class);
-
-        when(bunMock.getName()).thenReturn("white bun");
-        when(bunMock.getPrice()).thenReturn(100f);
-        when(ingredientMock.getType()).thenReturn(IngredientType.SAUCE);
-        when(ingredientMock.getName()).thenReturn("chili sauce");
-        when(ingredientMock.getPrice()).thenReturn(50f);
-
-        Burger burger = new Burger();
-        burger.setBuns(bunMock);
-        burger.addIngredient(ingredientMock);
-
-        String receipt = burger.getReceipt();
-
-        assertTrue(receipt.contains("Price:"));
+        assertEquals(expected, actual);
     }
 
 }
+
+
+
+
+
+
+
+
